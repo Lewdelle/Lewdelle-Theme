@@ -11,6 +11,15 @@ Versioning follows [Semantic Versioning](https://semver.org):
 
 ---
 
+## 5.1.0
+
+- New: Neon alley as default background, part of the theme file
+- New: Patch notes window in the look of the theme
+- Changed: Default `--bg-blur` 0px (was 14px), `--brightness-bg-image` 0.85
+  (was 0.4)
+
+---
+
 ## 5.0.0
 
 ### Changed

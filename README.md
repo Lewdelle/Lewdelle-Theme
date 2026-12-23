@@ -129,21 +129,21 @@ the repository on GitHub is the other way to hear about new releases.
 
 ## Background
 
-The theme ships with a gradient built from the glow colours. To use your own, override one variable
-in your Custom CSS - the theme file itself stays untouched:
+The theme ships with a drawn neon alley, stored in the theme file itself. To
+use your own image, override one variable in your Custom CSS - the theme file
+stays untouched:
 
 ```css
 :root { --bg-image: url("https://your-image-url"); }
 ```
 
-The image is dimmed and blurred by default, so text stays readable and the
-image does not compete with it. Both are
-adjustable:
+The image is sharp and slightly dimmed by default. For a bright or busy image,
+dim or blur it so text stays readable:
 
 ```css
 :root {
-  --brightness-bg-image: 1;   /* 1 = undimmed */
-  --bg-blur: 0px;             /* 0px = sharp */
+  --brightness-bg-image: 0.4;   /* 1 = undimmed */
+  --bg-blur: 14px;              /* 0px = sharp */
 }
 ```
 
