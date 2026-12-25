@@ -193,7 +193,9 @@ All adjustable values sit in the `:root` block near the top of the file.
 | `--bg-base` | Colour shown while the image loads |
 | `--brightness-bg-image` | Dims the background, `1` = unchanged |
 | `--bg-blur` | Blurs the background, `0px` = sharp |
-| `--panel-collapsed` / `--panel-expanded` | Width of the bottom-left panel, collapsed and expanded |
+| `--panel-collapsed` | Height of the bottom-left panel when collapsed |
+| `--panel-rail` | Width of the bottom-left panel when collapsed, follows the server list |
+| `--panel-expanded` | Width of the bottom-left panel when expanded |
 | `--panel-reserve` | Gap between the sidebar lists and the panel |
 | `--panel-fade` | Length of the soft fade at the bottom of those lists |
 | `--panel-color` | Fill of the glass panels |
