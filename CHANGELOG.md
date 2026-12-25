@@ -11,6 +11,14 @@ Versioning follows [Semantic Versioning](https://semver.org):
 
 ---
 
+## 5.1.1
+
+- Fixed: Gap left of and below the account panel; it now fills the width of the
+  server list
+- Fixed: Lewdelle icon stuck to the top edge of the window
+
+---
+
 ## 5.1.0
 
 - New: Neon alley as default background, part of the theme file

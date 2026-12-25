@@ -2,7 +2,7 @@
  * @name Lewdelle Theme
  * @author Lewdelle
  * @authorLink https://github.com/Lewdelle
- * @version 5.1.0
+ * @version 5.1.1
  * @description Clear glass Discord theme with heart accents, a collapsible panel and a cyan-magenta glow.
  * @source https://github.com/Lewdelle/Lewdelle-Theme/blob/main/Lewdelle.theme.css
  * @updateUrl https://raw.githubusercontent.com/Lewdelle/Lewdelle-Theme/main/Lewdelle.theme.css
@@ -11,6 +11,9 @@
  */
 
 /* Patch notes
+5.1.1
+- Fixed: Gap left of and below the account panel
+- Fixed: Lewdelle icon stuck to the top edge
 5.1.0
 - New: Neon alley as default background
 - New: Patch notes window in the look of the theme
@@ -46,6 +49,8 @@
 
   --panel-color:    rgba(255, 255, 255, 0.035);
   --panel-collapsed: 56px;
+  --panel-rail:      var(--custom-guild-list-width, 72px);
+  --panel-inset:     8px;
 
   /* Nie kleiner als das Panel, sonst sind die untersten Einträge nicht klickbar. */
   --panel-reserve: calc(var(--panel-collapsed) + 8px);
@@ -392,14 +397,16 @@ html:not(.lv-classic-titlebar) {
   flex-direction: column;
   justify-content: flex-end;
   gap: var(--panel-gap);
+  inset-inline-start: 0 !important;
+  bottom: 0 !important;
   margin: 0 0 var(--app-gap) var(--app-gap) !important;
   border: none;
 
   background:
     linear-gradient(var(--background-base-lowest), var(--background-base-lowest))
-    no-repeat left bottom / var(--panel-collapsed) var(--panel-collapsed) !important;
+    no-repeat left bottom / var(--panel-rail) var(--panel-collapsed) !important;
 
-  width:  var(--panel-collapsed) !important;
+  width:  var(--panel-rail) !important;
   height: var(--panel-collapsed) !important;
   overflow: visible !important;
 
@@ -452,6 +459,12 @@ html:not(.lv-classic-titlebar) {
     }
   }
 
+  > [class*="panel_"],
+  > [class*="wrapper_"],
+  > div:has([class*="coverWrapper_"]) {
+    margin-inline-start: var(--panel-inset) !important;
+  }
+
   > [class*="wrapper_"]:not(:has(> [class*="container_"])) {
     display: none !important;
   }
@@ -459,7 +472,7 @@ html:not(.lv-classic-titlebar) {
   > [class*="container_"] {
     display: flex !important;
     box-sizing: border-box !important;
-    width: var(--panel-collapsed) !important;
+    width: var(--panel-rail) !important;
     height: var(--panel-collapsed) !important;
     min-height: var(--panel-collapsed) !important;
     padding: 0 !important;
@@ -484,7 +497,7 @@ html:not(.lv-classic-titlebar) {
 
   &:hover > [class*="container_"] {
     width: var(--panel-expanded) !important;
-    padding: 8px !important;
+    padding: 8px 8px 8px calc(var(--panel-inset) + 8px) !important;
     gap: 8px !important;
     justify-content: flex-start !important;
 
@@ -1152,7 +1165,7 @@ html.lv-panel-open [class*="sidebar_"] [class*="panels_"] {
   > [class*="container_"] {
     width: auto !important;
     height: auto !important;
-    padding: 8px !important;
+    padding: 8px 8px 8px calc(var(--panel-inset) + 8px) !important;
     justify-content: flex-start !important;
     border: none !important;
     backdrop-filter: blur(var(--blur-other)) !important;
@@ -1200,6 +1213,10 @@ nav[class*="guilds_"] [class*="scroller_"],
     transparent calc(100% - var(--panel-fade) + var(--panel-fade-soft)));
 
   padding-bottom: var(--panel-fade) !important;
+}
+
+.visual-refresh:not(.lv-classic-titlebar) nav[class*="guilds_"] [class*="scroller_"] {
+  padding-top: 8px !important;
 }
 
 :is(
