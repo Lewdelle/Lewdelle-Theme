@@ -2,7 +2,7 @@
  * @name Lewdelle Theme
  * @author Lewdelle
  * @authorLink https://github.com/Lewdelle
- * @version 5.1.1
+ * @version 5.2.0
  * @description Clear glass Discord theme with heart accents, a collapsible panel and a cyan-magenta glow.
  * @source https://github.com/Lewdelle/Lewdelle-Theme/blob/main/Lewdelle.theme.css
  * @updateUrl https://raw.githubusercontent.com/Lewdelle/Lewdelle-Theme/main/Lewdelle.theme.css
@@ -11,22 +11,26 @@
  */
 
 /* Patch notes
+5.2.0
+- Changed: The panel now ends where Discord's ends at default sidebar width.
+- Fixed: No stray line above the panel when Collapsing panel is off.
+- Fixed: The panel has the same height with Collapsing panel on or off.
 5.1.1
-- Fixed: Gap left of and below the account panel
-- Fixed: Lewdelle icon stuck to the top edge
+- Fixed: The account panel fills the server list without a gap.
+- Fixed: The Lewdelle icon no longer sticks to the top edge.
 5.1.0
-- New: Neon alley as default background
-- New: Patch notes window in the look of the theme
-- Changed: Default background blur 0px, light 85%
+- New: Neon alley is the new default background.
+- New: The patch notes window matches the theme.
+- Changed: The default background is sharper and brighter.
 5.0.0
-- New: Name, was Lovelace
-- New: Cut corners, cyan and magenta borders
-- New: Lewdelle icon above the server list
-- New: Heart on the open channel
-- Changed: Progress bars in the glow colours
-- Fixed: Toolbar buttons in the friends list
-- Fixed: Picker size with the enlarged picker off
-- Fixed: Size of short timestamps
+- Info: Lovelace is now called Lewdelle Theme.
+- New: Corners are cut and borders run from cyan to magenta.
+- New: The Lewdelle icon sits above the server list.
+- New: A heart marks the open channel.
+- Changed: Progress bars use the glow colours.
+- Fixed: Toolbar buttons in the friends list can be clicked again.
+- Fixed: The picker keeps its normal size when Enlarged picker is off.
+- Fixed: Short timestamps have the right size again.
 */
 
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap");
@@ -59,7 +63,7 @@
 
   /* Eigener Wert, weil --panel-fade bei offenem Panel stark wächst. */
   --panel-fade-soft: 42px;
-  --panel-expanded:  300px;
+  --panel-expanded:  367px;
 
   --order-stream:          2;
   --order-spotify:         3;
@@ -1156,7 +1160,7 @@ html.lv-panel-open {
 
 html.lv-panel-open [class*="sidebar_"] [class*="panels_"] {
   > [class*="panel_"],
-  > [class*="wrapper_"] {
+  > [class*="wrapper_"]:has(> [class*="container_"]) {
     display: block !important;
     opacity: 1 !important;
     transform: none !important;
@@ -1164,7 +1168,6 @@ html.lv-panel-open [class*="sidebar_"] [class*="panels_"] {
 
   > [class*="container_"] {
     width: auto !important;
-    height: auto !important;
     padding: 8px 8px 8px calc(var(--panel-inset) + 8px) !important;
     justify-content: flex-start !important;
     border: none !important;

@@ -7,11 +7,11 @@ the bottom left, and cyan-to-magenta light on whatever you touch or select.
 Lewdelle Theme was previously called Lovelace. Remove the old file before you
 enable the new one, otherwise both apply at once.
 
-![Lewdelle Theme on a Discord server: translucent columns over a drawn neon alley, heart-shaped server icon and cyan-to-magenta glow on the open channel](screenshots/overview.png)
+![Lewdelle Theme on a Discord server: translucent columns over a drawn neon alley, heart-shaped server icon and cyan-to-magenta glow on the open channel](.github/screenshots/overview.png)
 
-![Expanded bottom-left panel with screen share, music player, voice controls and a heart-shaped avatar](screenshots/panel.png)
+![Expanded bottom-left panel with screen share, music player, voice controls and a heart-shaped avatar](.github/screenshots/panel.png)
 
-![The theme with the Ember colour preset over a drawn campfire scene, glow in orange and red](screenshots/ember.png)
+![The theme with the Ember colour preset over a drawn campfire scene, glow in orange and red](.github/screenshots/ember.png)
 
 > **Settings without editing CSS:**
 > [Lewdelle Settings](https://github.com/Lewdelle/Lewdelle-Settings) adds a

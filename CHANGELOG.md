@@ -2,12 +2,26 @@
 
 All notable changes to this theme are documented here.
 
-Versioning follows [Semantic Versioning](https://semver.org):
+Version numbers have three places. The largest change since the last release
+decides.
 
-- **PATCH** (x.y.Z) - fixes only, e.g. selectors repaired after a Discord update.
-- **MINOR** (x.Y.0) - new styled areas or options, nothing existing breaks.
-- **MAJOR** (X.0.0) - the look changes substantially, or variables are renamed
-  and users have to adjust their customisations.
+- **First** (X.0.0) - a complete rework, or something has to be set up again.
+- **Middle** (x.Y.0) - a new feature, a change or a notice.
+- **Last** (x.y.Z) - fixes only.
+
+---
+
+## 5.2.0
+
+### Changed
+
+- `--panel-expanded` defaults to 367px (was 300px), so the panel ends where
+  Discord's own panel ends at the default sidebar width.
+
+### Fixed
+
+- No stray line above the panel when Collapsing panel is off.
+- The panel has the same height with Collapsing panel on or off.
 
 ---
 
